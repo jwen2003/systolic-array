@@ -7,7 +7,7 @@ Both modes use the same `systolic_axi_burst_top` instance compiled with
 resets that instance between modes and changes only the A/B write windows and
 payload packing.
 
-| Mode | Write transactions | W beats | A write | B write | Pure writes | Ready check | Load including ready | START access | Device START-to-DONE | DONE polling | C readback | End-to-end | Including ACK | Useful input bytes/write cycle |
+| Mode | Write transactions | W beats | A write | B write | Pure writes | Ready check | Load including ready | START access | Sampled core_start → core_done | DONE polling | C readback | End-to-end | Including ACK | Useful input bytes/write cycle |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Unpacked | 6 | 68 | 40 | 40 | 80 | 2 | 82 | 3 | 20 | 22 | 8 | 115 | 118 | 0.85000 |
 | Packed | 2 | 18 | 11 | 11 | 22 | 2 | 24 | 3 | 20 | 22 | 8 | 57 | 60 | 3.09091 |
@@ -26,11 +26,12 @@ each transaction has one AW setup cycle and one B response cycle. The ready
 check, command access, computation, polling, C readback, and ACK costs are
 unchanged.
 
-The 20-cycle device computation interval overlaps the 22-cycle polling
-interval. It must not be added again when reconstructing the end-to-end total.
-The event boundaries are half-open cycle intervals: the first request begins at
-the recorded `first_request` edge, and each phase duration is the next boundary
-minus the previous one.
+## Timing boundaries and CSV columns
+
+- `timeline.csv` records `device_start` when the post-edge BFM observer sees the Wrapper's registered `core_start`, and `core_done` when it sees the Core completion pulse. The Core samples `core_start` on the edge after the Wrapper registers it. The bare Core RUN window is $K+2N-2$ (19 cycles here), while the observed pulse-to-pulse interval is 20 cycles.
+- The Wrapper samples `core_done` on the following rising edge and registers sticky `STATUS.DONE`. The Host observes DONE when it accepts a STATUS read response carrying that bit. The Host then reads C and accepts the final C response at `last_c_response`.
+- In `comparison.csv`, `done_cycle` is the observed `core_done` timestamp, and `start_cycle` is the observed `core_start` timestamp. Their difference is `compute_cycles`. The `done_poll` interval starts after the START write response and ends when the Host accepts the first STATUS response with DONE set. These intervals overlap in this run.
+- For the Mini GPU synchronous call, use `last_c_response` as the completion boundary and `end_to_end = last_c_response - first_request` as the latency. Compute elapsed cycles from those timestamps. `repeat_task` extends the same interval through the ACK write response.
 
 ## Transaction evidence
 

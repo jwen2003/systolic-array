@@ -108,10 +108,10 @@ Result run_mode(AxiBurstBfm& bfm, Vsystolic_axi_burst_top& dut,
     Result result;
     result.mode = packed ? "PACKED" : "UNPACKED";
     std::uint64_t accepted_start = 0;
-    std::uint64_t visible_done = 0;
+    std::uint64_t core_done_cycle = 0;
     bfm.set_cycle_observer([&](std::uint64_t cycle) {
         if (dut.rootp->systolic_axi_burst_top__DOT__core_start) accepted_start = cycle;
-        if (dut.rootp->systolic_axi_burst_top__DOT__core_done) visible_done = cycle;
+        if (dut.rootp->systolic_axi_burst_top__DOT__core_done) core_done_cycle = cycle;
     });
 
     // End-to-end starts before the first input AW and stops after the last C
@@ -194,16 +194,16 @@ Result run_mode(AxiBurstBfm& bfm, Vsystolic_axi_burst_top& dut,
     if (bfm.axi_read(STATUS) != 0) throw std::runtime_error("ACK did not restore LOAD state");
 
     result.start_edge = accepted_start;
-    result.done_edge = visible_done;
-    if (!accepted_start || !visible_done || visible_done <= accepted_start) {
+    result.done_edge = core_done_cycle;
+    if (!accepted_start || !core_done_cycle || core_done_cycle <= accepted_start) {
         throw std::runtime_error("missing START/DONE event");
     }
-    result.compute_cycles = visible_done - accepted_start;
+    result.compute_cycles = core_done_cycle - accepted_start;
     timeline << result.mode << ",first_request," << first_request << '\n'
              << result.mode << ",writes_complete," << first_request + result.write_total << '\n'
              << result.mode << ",ready_check_complete," << first_request + result.load_with_ready << '\n'
              << result.mode << ",device_start," << accepted_start << '\n'
-             << result.mode << ",device_done," << visible_done << '\n'
+             << result.mode << ",core_done," << core_done_cycle << '\n'
              << result.mode << ",last_c_response," << first_request + result.end_to_end << '\n'
              << result.mode << ",ack_complete," << first_request + result.repeat_task << '\n';
     bfm.set_cycle_observer({});

@@ -8,7 +8,7 @@ This chapter consolidates the completed V2 Wrapper work through the controlled p
 
 The main experiment fixes `N=2`, `K=17`, `DATA_W=8`, and `ACC_W=18`. A and B each contain 34 INT8 elements, while C has four results. RTL cycles are measured with the Verilator BFM using one outstanding transaction, no artificial request gap, and immediate response READY. Every mode performs input loading, the READY check, START, DONE polling, C readback, and ACK.
 
-End-to-end timing starts with the first input request and ends with the last C response; ACK is reported separately. Device START acceptance to DONE is 20 cycles. The 22-cycle polling window overlaps computation and must not be added twice. Physical results use Nangate45 typical (1.10 V, 25 °C), 2.500 ns active-operation constraints, extracted post-route parasitics, and propagated clocks.
+End-to-end timing starts with the first input request and ends when the Host accepts the last C response. ACK is reported separately. Physical results use Nangate45 typical (1.10 V, 25 °C), 2.500 ns active-operation constraints, extracted post-route parasitics, and propagated clocks.
 
 The interface is a restricted implementation, not a claim of full AXI4, DMA, CPU, or DDR system performance.
 
@@ -108,12 +108,14 @@ These measurements are Nangate45 typical single-corner results with extracted pa
 
 Both modes use one `systolic_axi_burst_top` elaborated with `PACKED_ENABLE=1`, the same data, BFM, golden model, maximum burst length 16, and event-counting code. The DUT is reset before each mode. Only the A/B write windows and payload packing change.
 
-| Mode | Bursts per matrix | A/B transactions / W beats | Pure writes / load with READY | START→DONE / C readback | End-to-end / including ACK |
+| Mode | Bursts per matrix | A/B transactions / W beats | Pure writes / load with READY | Sampled core_start → core_done / C readback | End-to-end / including ACK |
 |---|---|---:|---:|---:|---:|
 | Unpacked | 16+16+2 beats | 6 / 68 | 80 / 82 | 20 / 8 | 115 / 118 |
 | Packed | 9 beats, tail `WSTRB=0x3` | 2 / 18 | 22 / 24 | 20 / 8 | 57 / 60 |
 
-End-to-end time falls from 115 to 57 cycles, a measured $115/57=2.0175\times$ speedup. Of the 58 saved cycles, 50 come from sending 50 fewer W beats and eight from removing four transactions at two fixed cycles each. START-to-DONE remains 20 cycles; 22 cycles of polling overlap computation.
+End-to-end time falls from 115 to 57 cycles, a measured $115/57=2.0175\times$ speedup. Of the 58 saved cycles, 50 come from sending 50 fewer W beats and eight from removing four transactions at two fixed cycles each.
+
+The bare Core RUN window is $K+2N-2$ (19 cycles here). The benchmark records 20 cycles between the post-edge observations of `core_start` and `core_done`, because the Core samples the Wrapper's registered START pulse on the following edge. The `done_cycle` column in `comparison.csv` records the `core_done` pulse. The Wrapper registers sticky `STATUS.DONE` on the next rising edge, and the Host observes it when it accepts a STATUS response with DONE set. The 22-cycle `done_poll` interval overlaps `compute_cycles`. For the Mini GPU synchronous call, completion corresponds to `last_c_response`, when the Host accepts the final C response. Compute `end_to_end` directly as `last_c_response - first_request`.
 
 All four C elements in both modes pass an independent signed matmul golden model, and the two result vectors are compared directly. Every transaction returns `OKAY`. The old packed regression's 62-cycle total begins before a two-cycle preflight status read and includes ACK; removing that preflight aligns it with the current 60-cycle repeat-task boundary. Evidence: [`reports/v2_packed_performance/`](../../reports/v2_packed_performance/).
 

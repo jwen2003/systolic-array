@@ -8,7 +8,7 @@
 
 主实验固定 `N=2`、`K=17`、`DATA_W=8`、`ACC_W=18`。A、B 各有 34 个 INT8 元素，C 有 4 个结果。RTL 周期由 Verilator BFM 实测：单 outstanding、无额外请求间隔、响应端立即 READY，各模式均执行输入装载、READY 检查、START、DONE 轮询、C 读回和 ACK。
 
-端到端周期从首次输入请求发起计至最后一个 C 响应接收；ACK 单列。Device 接受 START 到 DONE 为 20 拍，22 拍轮询窗口与计算重叠，不能重复相加。物理结果使用 Nangate45 typical（1.10 V、25 °C）、2.500 ns active-operation 约束、布线后提取寄生与 propagated clock。
+端到端周期从首次输入请求发起计至 Host 接收最后一个 C 响应。ACK 单列。物理结果使用 Nangate45 typical（1.10 V、25 °C）、2.500 ns active-operation 约束、布线后提取寄生与 propagated clock。
 
 当前接口是受限实现，不代表完整 AXI4、DMA、CPU 或 DDR 系统性能。
 
@@ -108,12 +108,14 @@ packed1 默认 run 有一个 KLayout `METAL6_ANTENNA` item：`s_axi_araddr[4]` �
 
 两种模式共用同一个以 `PACKED_ENABLE=1` elaboration 的 `systolic_axi_burst_top` 实例、同一数据、BFM、golden model、最大 burst 长度 16 和事件计数代码；每种模式开始前 reset。唯一变量是 A/B 写窗口与 payload packing。
 
-| 模式 | 每个矩阵的 burst | A/B 事务 / W beats | 纯写入 / 含 READY 装载 | START→DONE / C 读回 | 端到端 / 含 ACK |
+| 模式 | 每个矩阵的 burst | A/B 事务 / W beats | 纯写入 / 含 READY 装载 | 采样 core_start → core_done / C 读回 | 端到端 / 含 ACK |
 |---|---|---:|---:|---:|---:|
 | Unpacked | 16+16+2 beats | 6 / 68 | 80 / 82 | 20 / 8 | 115 / 118 |
 | Packed | 9 beats，尾拍 `WSTRB=0x3` | 2 / 18 | 22 / 24 | 20 / 8 | 57 / 60 |
 
-端到端由 115 降至 57 拍，实测加速为 $115/57=2.0175\times$。58 拍节省中，50 拍来自少传 50 个 W beat，另外 8 拍来自少 4 笔事务、每笔两拍固定成本。START→DONE 始终为 20 拍；22 拍轮询与计算重叠。
+端到端由 115 降至 57 拍，实测加速为 $115/57=2.0175\times$。58 拍节省中，50 拍来自少传 50 个 W beat，另外 8 拍来自少 4 笔事务、每笔两拍固定成本。
+
+裸 Core 的 RUN 窗口为 $K+2N-2$（本例 19 拍）。Benchmark 在沿后观察 `core_start` 和 `core_done`，两者相隔 20 拍，因为 Core 在 Wrapper 寄存 START 脉冲后的下一沿才采样它。`comparison.csv` 的 `done_cycle` 记录 `core_done` 脉冲。Wrapper 在下一上升沿登记 sticky `STATUS.DONE`，Host 在接收到 DONE 置位的 STATUS 响应时才观察到完成。22 拍的 `done_poll` 与 `compute_cycles` 重叠。Mini GPU 同步调用以 Host 接收最后一个 C 响应的 `last_c_response` 为完成边界，`end_to_end` 直接取 `last_c_response - first_request`。
 
 两组 C 的四个元素均通过独立 signed matmul golden，并直接比较两组结果。所有事务返回 `OKAY`。旧 packed 回归的 62 拍从两拍 preflight status read 之前计时并包含 ACK；去掉 preflight 后与本次 60 拍 repeat-task 口径一致。详见 [`reports/v2_packed_performance/`](../../reports/v2_packed_performance/)。
 
