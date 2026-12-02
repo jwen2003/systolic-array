@@ -4,7 +4,7 @@
 
 项目主线是 RTL/微架构设计：从 output-stationary 阵列的逐拍调度，扩展到 AXI、片上输入存储、命令状态和 C++ 调用，再用模型、验证与性能/物理证据评估取舍。
 
-## 当前版本（2026-11-09）
+## 当前版本（2026-12-01）
 
 - **V1 Core 已冻结**：A[N][K]×B[K][N]，N² PE，signed INT8 / INT18 wrap，K 与 N 独立，skew 配对，计算窗口 K+2N-2。
 - **V2 Wrapper 已实现并仿真**：Lite 控制/读写、buffer/bitmap、LOAD/RUN/DONE、sticky errors 与 ACK、受限 AXI4 Burst 写和事务仲裁。
@@ -15,7 +15,7 @@
 
 ## 软件到 Core 的闭环
 
-Host 准备 A/B → Lite/Burst 装载 → bitmap 完整 → START → 冻结 Core 计算 → Device 保持 DONE → Lite 读 C → ACK 释放并清空 bitmap。总线背压止于 Wrapper，Core 波前不 stall；C 直接索引 Core psum，无独立结果副本。
+Host 准备 A/B → Lite/Burst 装载 → bitmap 完整 → START → Core 计算 → Device 保持 DONE → Lite 读 C → ACK 释放并清空 bitmap。实验双 bank Wrapper 通过 START0/START1 显式选择 bank，允许在 Core 运行或 Host 读回上一组结果时装载非活跃 bank。C Burst Read 变体保留 Lite 控制并读取同一份结果。总线背压止于 Wrapper。
 
 模块职责和 ownership 见 [11](docs/wrapper/11_system_architecture-zh_CN.md)；具体 AXI 子集见 [13](docs/wrapper/13_axi_protocol-zh_CN.md)。旧 Runtime 只接受完整硬件 shape，不自动 padding；V1 文档 10 中的更一般逻辑 API 仍是上游抽象。
 
@@ -25,7 +25,7 @@ N2/K17 下，unpacked Burst 最大长度 1/2/4/8/16 的端到端周期分别为 
 
 输入供给间隔实验进一步表明：当相邻元素之间有 0/1/3/7 个空拍时，L1/L16 端到端周期分别为 239/115、239/171、305/305、573/573；在已测的 g=3 和 g=7 点，数据等待完全覆盖事务切换开销。结论仅适用于当前单 outstanding BFM 调度，g=2 未测；详见 [V2 结果章节](docs/performance/19_v2_axi_burst_packed_results-zh_CN.md#8-输入供给间隔实验)。
 
-受控 packed 对照在同一个 `PACKED_ENABLE=1` Burst Top 上运行，两组最大长度均为 16。Unpacked 为 6 笔事务/68 个 W beat，packed 为 2 笔/18 beat；纯写入 80→22 拍，含 READY 装载 82→24，端到端 115→57（2.0175×），含 ACK 的可重复任务 118→60。START→DONE 保持 20 拍。
+受控 packed 对照在同一个 `PACKED_ENABLE=1` Burst Top 上运行，两组最大长度均为 16。Unpacked 为 6 笔事务/68 个 W beat，packed 为 2 笔/18 beat；纯写入 80→22 拍，含 READY 装载 82→24，端到端 115→57（2.0175×），含 ACK 的可重复任务 118→60。`core_start` 到 `core_done` 的采样间隔保持 20 拍。
 
 | 物理对照 | 最终功能标准单元面积 | Setup WNS | Hold WNS |
 |---|---:|---:|---:|
@@ -37,6 +37,12 @@ N2/K17 下，unpacked Burst 最大长度 1/2/4/8/16 的端到端周期分别为 
 面积排除 filler/tap。Packed 两组均为 Nangate45 typical、2.500 ns、提取寄生和 propagated-clock 结果；修复后的 packed1 电气违规、overflow、detailed-route DRC、OpenROAD antenna 与 KLayout DRC item 均为 0。完整证据与复现见 [V2 结果章节](docs/performance/19_v2_axi_burst_packed_results-zh_CN.md)；[Burst](docs/performance/16_burst_analysis-zh_CN.md)和[打包](docs/performance/17_packed_analysis-zh_CN.md)保留早期模型与实验历史。
 
 功能回归、source-to-derived equivalence 和物理检查的证明范围不同；LVS 与 post-route formal equivalence 仍未证明。
+
+## V2 存储与调度里程碑
+
+- **双输入 bank。** N8/K8 的 20 组任务从单缓冲 3,919 拍降至双 bank 3,254 拍，同频吞吐为 1.2044×。[双 bank 实验](docs/wrapper/20_dual_input_bank_experiment-zh_CN.md) · [周期模型与 RTL 基线](reports/v2_dual_bank_readback_model/summary.md)
+- **32-bit C Burst Read。** N32/K32 双 bank 从 Lite 读回的 43,634 拍降至 24,434 拍（1.785790×）。理想模型的 23,174 拍未计入每组 63 个 Burst 边界各一空拍。N16/K64 从 12,914 拍降至 12,009 拍，下一组输入装载限制了收益。[C Burst Read 实验](docs/wrapper/21_dual_bank_c_burst_read_experiment-zh_CN.md)
+- **N8/K8 物理对照。** 早期单、双 bank 快照均满足 Nangate45 typical、2.500 ns 布线后 setup/hold，双 bank 最终功能单元面积增加 19.923%。单、双 bank 仍有 19、22 项 max-cap 违规，完整 KLayout DRC 未完成。这些快照早于 C Burst Read 集成。[映射后 STA](reports/v2_n8k8_double_buffer_synth_sta/summary.md) · [布线后 STA](reports/v2_n8k8_double_buffer_physical/summary.md)
 
 ## V1 物理取舍保留
 
@@ -51,6 +57,8 @@ bash scripts/run_wrapper_integration.sh
 bash scripts/run_burst_comparison.sh
 bash scripts/run_packed_comparison.sh
 bash scripts/run_v2_packed_performance.sh
+bash scripts/run_v2_double_buffer.sh
+bash scripts/run_v2_dual_bank_c_burst_read.sh all
 python3 scripts/check_docs.py
 ```
 
@@ -62,7 +70,7 @@ V1 regression/synthesis/physical 命令、固定工具环境及约束保留于�
 
 V2 已有单 corner 映射与布线后证据，但尚无真实 CPU/DDR/PCIe 时间、可信功耗、multi-corner signoff、LVS、post-route formal proof 或最终 Pareto。Kepler CPU SIGILL 限制与 post-route 未证明继续保留；没有商业 signoff 结论。
 
-当前顺序是 sticky DONE 轮询间隔、双缓冲、DMA，完成接口/调度实验后再进入 OS vs. WS 与 2D→1D 独立微架构比较。见 [路线](docs/performance/18_codesign_roadmap-zh_CN.md)。
+已发布的里程碑覆盖双 bank 调度与 C Burst Read。独立 sticky-DONE 轮询扫描不在本次里程碑范围内。DMA、OS vs. WS 和 2D→1D 微架构比较仍待开展。[Co-design 路线](docs/performance/18_codesign_roadmap-zh_CN.md)
 
 ## License
 
