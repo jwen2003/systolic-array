@@ -38,3 +38,4 @@
 | 19 | [V2 Burst、packed 与物理结果](performance/19_v2_axi_burst_packed_results-zh_CN.md) |
 | 20 | [双输入 Bank 实验](wrapper/20_dual_input_bank_experiment-zh_CN.md) |
 | 21 | [双 Bank C Burst Read 实验](wrapper/21_dual_bank_c_burst_read_experiment-zh_CN.md) |
+| 22 | [V2 DMA 实验](wrapper/22_dma_experiment-zh_CN.md) |

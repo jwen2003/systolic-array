@@ -7,7 +7,7 @@
 
 [Established] Lite→Burst→parallel packing now has controlled cycle, synthesis, and physical feedback. Under the unified packed/unpacked timing boundary, N2/K17 end-to-end time falls 115→57 cycles; the old packed regression's 62 cycles include a two-cycle preflight and ACK. The input-supply-gap experiment is also complete: at the tested g=3/7 points, waiting for data fully hides the L1/L16 transaction-overhead difference. Current packed1 passes the executed physical checks at Nangate45 typical, 2.500 ns, single corner, but no complete Pareto frontier is established.
 
-The input-supply-gap experiment is complete. Sticky-DONE polling intervals are next, followed by double buffering and DMA. Only after these interface/scheduling experiments and a shared workload/counting convention are frozen does the project move to an independent OS-versus-WS dataflow comparison. Parallel packing is an implemented candidate, not a universal winner.
+The V2 milestone covers input-supply gaps, double buffering, C Burst Read, and the fixed two-task DMA prototype. The standalone sticky-DONE polling sweep is outside the milestone. Before a separate OS-versus-WS comparison, freeze the shared workload and counting conventions. [DMA experiments](../wrapper/22_dma_experiment-EN.md)
 
 ## 2. Fair Comparison and Pareto
 
@@ -31,11 +31,11 @@ Real Host elapsed time also includes preparation/submission/synchronization; ove
 
 ## 4. WS/OS and 2D→1D Dependencies
 
-WS/OS starts after the current sticky-DONE polling-interval, double-buffering, and DMA experiments. At that point the comparison must fix shared numerical semantics, a reproducible OS baseline, selected workloads, and agreed movement/Buffer counters. Compare feeder, weight loading, partial-sum paths, and reuse, not just PE names or MAC count.
+The WS/OS comparison requires shared numerical semantics, a reproducible OS baseline, selected workloads, and agreed data-movement and buffer counters. Compare the feeder, weight loading, partial-sum paths, and reuse.
 
 Time-space experiments require explicit PE/area budgets, the same task and correct temporal reuse/partial-sum storage. Predict before implementing a few points and compare latency, area, clock and bandwidth. 2D→1D mapping does not establish physical 3D stacking or an implemented 3D array.
 
-The current sequence finishes the sticky-DONE polling, double-buffering, and DMA interface/scheduling experiments before independent dataflow comparisons, avoiding simultaneous interface/dataflow/resource changes that prevent attribution.
+Hold interface scheduling and resource budgets fixed in the independent dataflow comparison so their effects can be distinguished from dataflow changes.
 
 ## 5. Network Mapping and Stop Conditions
 

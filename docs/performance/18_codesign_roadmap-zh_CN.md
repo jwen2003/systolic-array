@@ -7,7 +7,7 @@
 
 [已建立事实] Lite→Burst→并行 packing 已完成受控周期、综合与物理反馈。按统一 packed/unpacked 计时口径，N2/K17 端到端周期为 115→57；旧 packed 回归的 62 拍包含两拍 preflight 和 ACK。输入供给间隔实验也已完成：在已测 g=3/7 时，等待数据完全覆盖 L1/L16 的事务开销差异。当前 packed1 在 Nangate45 typical、2.500 ns 单 corner 下完成已执行的物理检查，但尚无完整 Pareto Frontier。
 
-输入供给间隔实验已完成；当前下一项为 sticky DONE 轮询间隔，之后依次评估双缓冲与 DMA。完成这些接口/调度实验并冻结共同 workload 与计数口径后，才进入独立的 OS vs. WS 数据流比较。并行 packing 是已实现候选，但尚不是所有场景的最终赢家。
+V2 里程碑覆盖输入供给间隔、双缓冲、C Burst Read 和固定两任务的 DMA 原型。独立 sticky DONE 轮询扫描不在里程碑范围内。开始独立 OS vs. WS 比较前需冻结共同 workload 和计数口径。[DMA 实验](../wrapper/22_dma_experiment-zh_CN.md)
 
 ## 2. 公平比较与 Pareto
 
@@ -31,11 +31,11 @@ $$T_{device}=C_{invocation}/f_{implemented}$$
 
 ## 4. WS/OS 与 2D→1D 的依赖
 
-WS/OS 在 sticky DONE 轮询间隔、双缓冲和 DMA 三项当前阶段实验之后启动。届时必须固定共同数学/精度契约、可复现 OS 基线、明确 workload 和搬运/Buffer 计数口径；比较完整 feeder、权重装载、部分和路径与复用，不能只换 PE 名称或只数 MAC。
+WS/OS 比较须固定共同数学与精度契约、可复现的 OS 基线、选定的 workload 及搬运和 buffer 计数口径。对比范围包括 feeder、权重装载、部分和路径与复用。
 
 时间换空间实验需要明确 PE 数量/面积预算、同一任务、正确的时间复用与部分和存储语义。先模型预测再实现少量点，评估延迟、面积、频率及带宽。2D→1D 是映射实验，不等于已经实现三维物理堆叠或 3D 阵列。
 
-当前主线先完成接口和调度层的 sticky DONE 轮询、双缓冲和 DMA 实验，再开始独立架构对比；避免同时改变接口、数据流和资源预算而无法归因。
+独立数据流比较保持接口调度和资源预算固定，以便区分数据流变化的影响。
 
 ## 5. 完整网络与停止条件
 

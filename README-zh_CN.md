@@ -70,7 +70,9 @@ V1 regression/synthesis/physical 命令、固定工具环境及约束保留于�
 
 V2 已有单 corner 映射与布线后证据，但尚无真实 CPU/DDR/PCIe 时间、可信功耗、multi-corner signoff、LVS、post-route formal proof 或最终 Pareto。Kepler CPU SIGILL 限制与 post-route 未证明继续保留；没有商业 signoff 结论。
 
-已发布的里程碑覆盖双 bank 调度与 C Burst Read。独立 sticky-DONE 轮询扫描不在本次里程碑范围内。DMA、OS vs. WS 和 2D→1D 微架构比较仍待开展。[Co-design 路线](docs/performance/18_codesign_roadmap-zh_CN.md)
+V2 里程碑新增两轮 C++ DMA 调度实验和固定两任务的 DMA RTL 原型。RTL 原型通过了 bank 重叠、读回背压、延迟写响应和写错误定向测试。N8/K8 布线后的基线与 DMA 集成版均满足 Nangate45 typical、2.500 ns 下的 setup 和 hold。DMA 集成版功能单元面积增加 3.291%，基线与 DMA 版分别仍有 27 / 8 条 max-cap 违例。[DMA 实验与验证范围](docs/wrapper/22_dma_experiment-zh_CN.md)
+
+独立 sticky-DONE 轮询扫描不在本次里程碑范围内。[Co-design 路线](docs/performance/18_codesign_roadmap-zh_CN.md)
 
 ## License
 

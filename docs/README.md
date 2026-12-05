@@ -38,3 +38,4 @@ Languages remain paired as -EN.md / -zh_CN.md within each topic, not separate la
 | 19 | [V2 Burst, packed, and physical results](performance/19_v2_axi_burst_packed_results-EN.md) |
 | 20 | [Dual-input-bank experiment](wrapper/20_dual_input_bank_experiment-EN.md) |
 | 21 | [Dual-bank C Burst read experiment](wrapper/21_dual_bank_c_burst_read_experiment-EN.md) |
+| 22 | [V2 DMA experiments](wrapper/22_dma_experiment-EN.md) |

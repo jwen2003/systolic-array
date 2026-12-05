@@ -1,0 +1,49 @@
+variant,stage,category,rank,startpoint,endpoint,logic,slack_ns,report
+baseline,mapped,setup_top5,1,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[0].gen_col[4].u_pe.psum_out[17]$_SDFFE_PN0P_,Core counter → feeder / PE,0.373709,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/setup_top5.rpt
+baseline,mapped,setup_top5,2,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[0].gen_col[6].u_pe.psum_out[15]$_SDFFE_PN0P_,Core counter → feeder / PE,0.378243,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/setup_top5.rpt
+baseline,mapped,setup_top5,3,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[0].gen_col[0].u_pe.psum_out[17]$_SDFFE_PN0P_,Core counter → feeder / PE,0.379296,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/setup_top5.rpt
+baseline,mapped,setup_top5,4,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[0].gen_col[6].u_pe.psum_out[16]$_SDFFE_PN0P_,Core counter → feeder / PE,0.380819,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/setup_top5.rpt
+baseline,mapped,setup_top5,5,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[0].gen_col[6].u_pe.psum_out[17]$_SDFFE_PN0P_,Core counter → feeder / PE,0.3818,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/setup_top5.rpt
+baseline,mapped,hold_top5,1,s_axi_rready,u_slave.s_axi_rvalid$_SDFFE_PN0P_,Wrapper,-0.037322,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/hold_top5.rpt
+baseline,mapped,hold_top5,2,s_axi_bready,u_slave.s_axi_bvalid$_SDFFE_PN0P_,Wrapper,-0.03732,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/hold_top5.rpt
+baseline,mapped,hold_top5,3,s_c_araddr[0],u_c_burst.current_addr[0]$_SDFFE_PN0P_,Wrapper,-0.02043,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/hold_top5.rpt
+baseline,mapped,hold_top5,4,s_c_araddr[1],u_c_burst.current_addr[1]$_SDFFE_PN0P_,Wrapper,-0.020327,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/hold_top5.rpt
+baseline,mapped,hold_top5,5,s_c_araddr[24],u_c_burst.current_addr[24]$_SDFFE_PN0P_,Wrapper,-0.018362,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/mapped/hold_top5.rpt
+baseline,final,setup_top5,1,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[2].gen_col[0].u_pe.psum_out[17]$_SDFFE_PN0P_,Core counter → feeder / PE,0.352505,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/setup_top5.rpt
+baseline,final,setup_top5,2,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[6].gen_col[0].u_pe.psum_out[15]$_SDFFE_PN0P_,Core counter → feeder / PE,0.352851,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/setup_top5.rpt
+baseline,final,setup_top5,3,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[1].gen_col[0].u_pe.psum_out[16]$_SDFFE_PN0P_,Core counter → feeder / PE,0.366251,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/setup_top5.rpt
+baseline,final,setup_top5,4,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[3].gen_col[0].u_pe.psum_out[17]$_SDFFE_PN0P_,Core counter → feeder / PE,0.375338,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/setup_top5.rpt
+baseline,final,setup_top5,5,u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_core.u_array.gen_row[1].gen_col[0].u_pe.psum_out[17]$_SDFFE_PN0P_,Core counter → feeder / PE,0.378386,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/setup_top5.rpt
+baseline,final,hold_top5,1,s_burst_wdata[5],u_device.errors[5]$_SDFF_PN0_,Wrapper,0.006443,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/hold_top5.rpt
+baseline,final,hold_top5,2,s_burst_wdata[16],u_device.b_bank[1][304]$_DFFE_PP_,Wrapper,0.006626,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/hold_top5.rpt
+baseline,final,hold_top5,3,s_axi_araddr[13],u_slave.s_axi_rdata[7]$_SDFFE_PN0P_,Wrapper,0.00744,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/hold_top5.rpt
+baseline,final,hold_top5,4,s_burst_awaddr[12],u_burst.current_addr[12]$_SDFFE_PN0P_,Wrapper,0.008266,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/hold_top5.rpt
+baseline,final,hold_top5,5,s_burst_wstrb[2],u_device.b_written[0][14]$_SDFFE_PP1P_,Wrapper,0.008894,build/openroad/v2_dma_physical/run.Hj1TtEdX/baseline/final/hold_top5.rpt
+dma,mapped,setup_top5,1,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[0].u_pe.psum_out[17]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.443164,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/setup_top5.rpt
+dma,mapped,setup_top5,2,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[0].u_pe.psum_out[16]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.463817,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/setup_top5.rpt
+dma,mapped,setup_top5,3,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[0].u_pe.psum_out[15]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.466866,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/setup_top5.rpt
+dma,mapped,setup_top5,4,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[4].u_pe.psum_out[17]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.476104,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/setup_top5.rpt
+dma,mapped,setup_top5,5,u_device.u_core.u_controller.cycle_idx[0]$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[4].gen_col[0].u_pe.psum_out[17]$_SDFFE_PN0P_,Core counter → feeder / PE,0.488586,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/setup_top5.rpt
+dma,mapped,hold_top5,1,a_base[4],u_dma.a[4]$_SDFFE_PN0P_,DMA,-0.026322,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/hold_top5.rpt
+dma,mapped,hold_top5,2,a_base[5],u_dma.a[5]$_SDFFE_PN0P_,DMA,-0.026322,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/hold_top5.rpt
+dma,mapped,hold_top5,3,a_base[6],u_dma.a[6]$_SDFFE_PN0P_,DMA,-0.026322,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/hold_top5.rpt
+dma,mapped,hold_top5,4,b_base[0],u_dma.b[0]$_SDFFE_PN0P_,DMA,-0.026321,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/hold_top5.rpt
+dma,mapped,hold_top5,5,b_base[1],u_dma.b[1]$_SDFFE_PN0P_,DMA,-0.026321,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/hold_top5.rpt
+dma,mapped,dma_capture,1,u_dma.matrix[0]$_SDFFE_PP0P_,u_dma.input_length[1]$_SDFFE_PP0P_,DMA,0.997521,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/dma_capture.rpt
+dma,mapped,dma_launch,1,u_dma.matrix[0]$_SDFFE_PP0P_,mem_araddr[31],DMA,0.777216,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/dma_launch.rpt
+dma,mapped,fifo_capture,1,u_device.u_c_burst.active$_SDFFE_PN0P_,u_dma.fifo[0][10]$_DFFE_PP_,DMA,1.778,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/fifo_capture.rpt
+dma,mapped,control_capture,1,u_dma.input_beat[1]$_SDFFE_PP0P_,u_dma.input_state[0]$_DFF_P_,DMA,1.512204,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/mapped/control_capture.rpt
+dma,final,setup_top5,1,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[3].u_pe.psum_out[17]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.449299,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/setup_top5.rpt
+dma,final,setup_top5,2,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[3].u_pe.psum_out[15]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.462993,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/setup_top5.rpt
+dma,final,setup_top5,3,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[2].u_pe.psum_out[17]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.467212,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/setup_top5.rpt
+dma,final,setup_top5,4,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[0].gen_col[1].u_pe.psum_out[17]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.471726,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/setup_top5.rpt
+dma,final,setup_top5,5,u_device.u_device.active_bank$_SDFFE_PN0P_,u_device.u_core.u_array.gen_row[3].gen_col[0].u_pe.psum_out[17]$_SDFFE_PN0P_,Wrapper bank select → Core / PE,0.488303,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/setup_top5.rpt
+dma,final,hold_top5,1,mem_arready,u_dma.input_state[2]$_DFF_P_,DMA,0.016023,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/hold_top5.rpt
+dma,final,hold_top5,2,mem_rdata[12],u_dma.input_words[8][12]$_DFFE_PP_,DMA,0.021952,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/hold_top5.rpt
+dma,final,hold_top5,3,mem_rdata[12],u_dma.input_words[9][12]$_DFFE_PP_,DMA,0.022433,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/hold_top5.rpt
+dma,final,hold_top5,4,mem_rdata[12],u_dma.input_words[0][12]$_DFFE_PP_,DMA,0.022498,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/hold_top5.rpt
+dma,final,hold_top5,5,mem_rdata[12],u_dma.input_words[4][12]$_DFFE_PP_,DMA,0.022616,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/hold_top5.rpt
+dma,final,dma_capture,1,mem_bvalid,u_dma.input_beat[4]$_SDFFE_PP0P_,DMA,1.287256,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/dma_capture.rpt
+dma,final,dma_launch,1,u_dma.matrix[0]$_SDFFE_PP0P_,mem_araddr[31],DMA,0.782529,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/dma_launch.rpt
+dma,final,fifo_capture,1,u_device.u_c_burst.active$_SDFFE_PN0P_,u_dma.fifo[1][30]$_DFFE_PP_,DMA,1.531823,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/fifo_capture.rpt
+dma,final,control_capture,1,mem_bvalid,u_dma.input_state[2]$_DFF_P_,DMA,1.29035,build/openroad/v2_dma_physical/run.Hj1TtEdX/dma/final/control_capture.rpt

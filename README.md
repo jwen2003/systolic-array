@@ -70,7 +70,9 @@ V1 regression/synthesis/physical commands and pinned tools/constraints remain in
 
 V2 now has single-corner mapped and routed evidence, but no real CPU/DDR/PCIe timing, trustworthy power, multi-corner signoff, LVS, post-route formal proof, or final Pareto result. Kepler CPU SIGILL and unproven post-route equivalence remain explicit; no commercial signoff is claimed.
 
-The published milestone includes dual-bank scheduling and C Burst Read. The standalone sticky-DONE polling sweep is outside this milestone. DMA and the independent OS-versus-WS and 2D→1D comparisons remain open. [Co-design roadmap](docs/performance/18_codesign_roadmap-EN.md)
+The V2 milestone adds two C++ DMA scheduling experiments and a fixed two-task DMA RTL prototype. The RTL prototype passed directed tests for bank overlap, read backpressure, delayed write responses, and write errors. At N8/K8, the routed baseline and DMA integration met setup and hold at 2.500 ns in Nangate45 typical. The DMA integration added 3.291% functional cell area, and 27 / 8 max-capacitance violations remain in the baseline / DMA runs. [DMA experiments and verification scope](docs/wrapper/22_dma_experiment-EN.md)
+
+The standalone sticky-DONE polling sweep is outside this milestone. [Co-design roadmap](docs/performance/18_codesign_roadmap-EN.md)
 
 ## License
 
