@@ -4,12 +4,13 @@
 
 An RTL/microarchitecture project progressing from cycle-level output-stationary scheduling to AXI, on-chip input storage, command/status and C++ invocation, with models, verification and performance/physical evidence guiding tradeoffs.
 
-## Current Version (2026-12-01)
+## Current Status (2026-12-09)
 
 - **Frozen V1 Core**: A[N][K]×B[K][N], N² PEs, signed INT8/INT18 wrap, independent N/K, skew pairing and K+2N-2 compute cycles.
 - **Implemented/simulated V2 Wrapper**: Lite control/read/write, buffers/maps, LOAD/RUN/DONE, sticky errors/ACK, restricted AXI4 Burst writes and transaction ownership.
 - **Measured V2 implementation**: constant-address decode for normal and packed windows, controlled Burst-length and packed/unpacked cycle comparisons, and Nangate45 packed0/packed1 RTL-to-GDS at 2.500 ns; the Core remains unchanged.
 - C++ provides Host Runtime/BFM and experimental drivers, not a Linux kernel driver. Burst is not DMA.
+- **V3 — Architecture Modeling Complete; Microarchitecture Design in Progress.** This checkpoint records architecture models and simulations. WS RTL and V3 physical validation are pending.
 
 Start with [docs index](docs/README.md), this current-status summary, [architecture](docs/wrapper/11_system_architecture-EN.md) and [register contract](docs/wrapper/12_register_contract-EN.md).
 
@@ -43,6 +44,22 @@ Functional regression, source-to-derived equivalence, and physical checks have d
 - **Dual input banks.** N8/K8 single-buffer versus dual-bank scheduling takes 3,919 versus 3,254 RTL cycles over 20 operations, a 1.2044× same-clock throughput gain. [Dual-bank experiment](docs/wrapper/20_dual_input_bank_experiment-EN.md) · [Cycle model and RTL baselines](reports/v2_dual_bank_readback_model/summary.md)
 - **32-bit C Burst Read.** N32/K32 dual-bank Lite versus C Burst readback takes 43,634 versus 24,434 RTL cycles (1.785790×). The ideal 23,174-cycle model omits one idle cycle at each of 63 burst boundaries per operation. N16/K64 improves from 12,914 to 12,009 cycles as the next input load limits the gain. [C Burst Read experiment](docs/wrapper/21_dual_bank_c_burst_read_experiment-EN.md)
 - **N8/K8 physical comparison.** Both earlier single- and dual-bank snapshots meet 2.500 ns routed setup/hold at Nangate45 typical. Dual banking adds 19.923% final functional cell area. Max-cap violations remain (19 single, 22 dual), and full KLayout DRC is incomplete. These snapshots precede C Burst Read integration. [Mapped STA](reports/v2_n8k8_double_buffer_synth_sta/summary.md) · [Routed STA](reports/v2_n8k8_double_buffer_physical/summary.md)
+
+## V3 Architecture Modeling Checkpoint
+
+The analytical model and independent Python model separate dataflow from wavefront scheduling. For N8, eight tiles with shared B take 176/78 cycles for OS non-overlap/overlap and 184/86 for WS. The native SCALE-Sim comparison of 176/86 uses different schedules. [Analytical model](docs/v3/analytical_model.md) · [Cycle-model contract](docs/v3/cycle_model_contract.md)
+
+| Shape M/K/P, 4,096 useful MACs | Native OS window | Native WS window | Exploratory IS window |
+|---|---:|---:|---:|
+| 64/8/8 | 176 | 86 | 240 |
+| 8/64/8 | 78 | 240 | 240 |
+| 8/8/64 | 176 | 240 | 86 |
+
+At 64/8/8, WS reduces SRAM B reads from 512 to 64. At 8/8/64, IS reduces SRAM A reads from 512 to 64. Both reductions are 87.5%, with unchanged DRAM reads at those points. The simulator limits separate DRAM-side ports. Some small-buffer traces have incomplete address coverage. [Shape sweep](reports/v3_scalesim_shape_sweep/summary.md) · [Resource sweep](reports/v3_scalesim_resource_sweep/summary.md)
+
+In the eight-task Python study, one to four result slots lowers WS batch time from 258 to 111 cycles (57.0%). Five slots make all seven START intervals 8 cycles and leave the batch time at 111. Slot sizing depends on the modeled ownership and writeback rules. [Result-buffer results](reports/v3_cycle_model_capacity_extension/summary.md) · [WS design inputs](docs/v3/architecture_decision_inputs.md)
+
+The formal matrix contains 150 SCALE-Sim configuration runs (4 initial + 37 shape + 109 resource, including cross-stage baselines) and 52 Python cases plus a ten-case capacity study (six baseline cases and four new cases). Verification replays are excluded. [Checkpoint evidence and reproduction commands](docs/v3/modeling_checkpoint.md)
 
 ## Retained V1 Physical Tradeoffs
 

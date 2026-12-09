@@ -1,0 +1,11 @@
+absl-py==2.5.1
+configparser==7.3.0
+numpy==1.26.4
+pandas==2.2.3
+pip==26.3
+python-dateutil==4.0.0
+pytz==2026.6
+setuptools==80.9.0
+tqdm==4.70.1
+tzdata==2026.6
+wheel==0.45.1

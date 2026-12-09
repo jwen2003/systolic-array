@@ -12,6 +12,7 @@
 | verification/ | Core/Wrapper 验证范围与证据 |
 | performance/ | 假设、模型、RTL 实测与 co-design |
 | implementation/ | generic synthesis、STA、物理实现与局限 |
+| v3/ | [架构建模检查点](v3/modeling_checkpoint.md)、模型契约和微架构设计输入 |
 
 中英文放在同一主题目录，以 -EN.md / -zh_CN.md 配对，不额外分语言树。保留原 01–10 编号，新增 11–19。
 

@@ -4,12 +4,13 @@
 
 项目主线是 RTL/微架构设计：从 output-stationary 阵列的逐拍调度，扩展到 AXI、片上输入存储、命令状态和 C++ 调用，再用模型、验证与性能/物理证据评估取舍。
 
-## 当前版本（2026-12-01）
+## 当前状态（2026-12-09）
 
 - **V1 Core 已冻结**：A[N][K]×B[K][N]，N² PE，signed INT8 / INT18 wrap，K 与 N 独立，skew 配对，计算窗口 K+2N-2。
 - **V2 Wrapper 已实现并仿真**：Lite 控制/读写、buffer/bitmap、LOAD/RUN/DONE、sticky errors 与 ACK、受限 AXI4 Burst 写和事务仲裁。
 - **V2 实现已有实测闭环**：普通与 packed 窗口完成常量地址译码，Burst 长度及 packed/unpacked 周期完成受控对照，packed0/packed1 已在 Nangate45 2.500 ns 下完成 RTL-to-GDS；Core 保持不变。
 - C++ 是 Host Runtime/BFM 与实验 driver；不是 Linux 设备驱动。Burst 不是 DMA。
+- **V3：架构建模已完成，微架构设计进行中。** 本次检查点记录架构模型与仿真。WS RTL 和 V3 物理验证尚待开展。
 
 入口：[文档索引](docs/README-zh_CN.md)、本页当前状态摘要、[系统架构](docs/wrapper/11_system_architecture-zh_CN.md)、[寄存器契约](docs/wrapper/12_register_contract-zh_CN.md)。
 
@@ -43,6 +44,22 @@ N2/K17 下，unpacked Burst 最大长度 1/2/4/8/16 的端到端周期分别为 
 - **双输入 bank。** N8/K8 的 20 组任务从单缓冲 3,919 拍降至双 bank 3,254 拍，同频吞吐为 1.2044×。[双 bank 实验](docs/wrapper/20_dual_input_bank_experiment-zh_CN.md) · [周期模型与 RTL 基线](reports/v2_dual_bank_readback_model/summary.md)
 - **32-bit C Burst Read。** N32/K32 双 bank 从 Lite 读回的 43,634 拍降至 24,434 拍（1.785790×）。理想模型的 23,174 拍未计入每组 63 个 Burst 边界各一空拍。N16/K64 从 12,914 拍降至 12,009 拍，下一组输入装载限制了收益。[C Burst Read 实验](docs/wrapper/21_dual_bank_c_burst_read_experiment-zh_CN.md)
 - **N8/K8 物理对照。** 早期单、双 bank 快照均满足 Nangate45 typical、2.500 ns 布线后 setup/hold，双 bank 最终功能单元面积增加 19.923%。单、双 bank 仍有 19、22 项 max-cap 违规，完整 KLayout DRC 未完成。这些快照早于 C Burst Read 集成。[映射后 STA](reports/v2_n8k8_double_buffer_synth_sta/summary.md) · [布线后 STA](reports/v2_n8k8_double_buffer_physical/summary.md)
+
+## V3 架构建模检查点
+
+解析模型与独立 Python 模型将数据流与波前调度分开比较。N8、八组共享 B 时，OS 非重叠／重叠为 176／78 拍，WS 为 184／86 拍。SCALE-Sim 原生 176／86 对照采用了不同调度。[解析模型](docs/v3/analytical_model.md) · [周期模型契约](docs/v3/cycle_model_contract.md)
+
+| 形状 M/K/P，4,096 个有效 MAC | 原生 OS 窗口 | 原生 WS 窗口 | 探索性 IS 窗口 |
+|---|---:|---:|---:|
+| 64/8/8 | 176 | 86 | 240 |
+| 8/64/8 | 78 | 240 | 240 |
+| 8/8/64 | 176 | 240 | 86 |
+
+64/8/8 上，WS 将 SRAM B 读取从 512 降至 64。8/8/64 上，IS 将 SRAM A 读取从 512 降至 64。两者均减少 87.5%，相应 DRAM 读取保持不变。模拟器限制的是独立 DRAM 侧端口，部分小容量 trace 的地址覆盖不完整。[形状扫描](reports/v3_scalesim_shape_sweep/summary.md) · [资源扫描](reports/v3_scalesim_resource_sweep/summary.md)
+
+在八任务 Python 实验中，WS 从 1 增至 4 个结果槽，整批时间由 258 降至 111 拍（57.0%）。5 个槽使七个 START 间隔全部达到 8 拍，整批仍为 111 拍。容量取决于模型采用的所有权和写回规则。[结果缓冲实验](reports/v3_cycle_model_capacity_extension/summary.md) · [WS 设计输入](docs/v3/architecture_decision_inputs.md)
+
+正式矩阵共 150 次 SCALE-Sim 配置运行（首轮 4 + 形状 37 + 资源 109，含跨阶段基准点）。Python 初始矩阵为 52 组，容量实验另列 10 组（6 个基准点、4 个新增点）。验证复跑不计入。[检查点证据与复现命令](docs/v3/modeling_checkpoint.md)
 
 ## V1 物理取舍保留
 

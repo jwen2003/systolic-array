@@ -12,6 +12,7 @@ Start with the [repository current-status summary](../README.md). For V2 read 11
 | verification/ | Core/Wrapper validation and evidence boundaries |
 | performance/ | Hypotheses, models, RTL measurements and co-design |
 | implementation/ | Generic synthesis, STA, physical implementation and limits |
+| v3/ | [Architecture Modeling Checkpoint](v3/modeling_checkpoint.md), model contracts and microarchitecture design inputs |
 
 Languages remain paired as -EN.md / -zh_CN.md within each topic, not separate language trees. Retain numbers 01–10 and add 11–19.
 
